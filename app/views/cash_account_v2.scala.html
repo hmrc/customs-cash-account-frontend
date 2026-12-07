@@ -85,11 +85,14 @@
     @viewModel.dailyStatementsSection.map { section =>
         @section.dailyStatements
         @viewModel.paginationModel.map(model => pagination(model.pagination))
-        @section.requestTransactionsHeading
     }
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
+            @viewModel.dailyStatementsSection.map { section =>
+                @section.requestTransactionsHeading
+            }
+
             @viewModel.tooManyTransactionsSection.map { section =>
                 @section.heading
                 @section.paragraph
