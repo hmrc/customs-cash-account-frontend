@@ -64,13 +64,11 @@ class CashAccountV2Spec extends ViewTestHelper {
         shouldContainCorrectHelpAndSupportGuidance(view)
       }
 
-
       "render the correct page layout" in new Setup {
         val view: Document = createView(viewModelWithTransactions)
 
         shouldContainCorrectPageLayout(view)
       }
-
 
       "transactions and maxTransactionExceeded flag are present in the model" in new Setup {
         val view: Document = createView(viewModelWithTooManyTransactions)
