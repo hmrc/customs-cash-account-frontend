@@ -64,6 +64,12 @@ class CashAccountV2Spec extends ViewTestHelper {
         shouldContainCorrectHelpAndSupportGuidance(view)
       }
 
+      "render the correct page layout" in new Setup {
+        val view: Document = createView(viewModelWithTransactions)
+
+        shouldContainCorrectPageLayout(view)
+      }
+
       "transactions and maxTransactionExceeded flag are present in the model" in new Setup {
         val view: Document = createView(viewModelWithTooManyTransactions)
 
@@ -142,6 +148,18 @@ class CashAccountV2Spec extends ViewTestHelper {
 
   private def shouldContainSearchButton(viewDocument: Document)(implicit msgs: Messages) =
     viewDocument.getElementsByClass("inline-button").text() mustBe msgs("site.search")
+
+  private def shouldContainCorrectPageLayout(viewDocument: Document) = {
+    val table = viewDocument.select(".govuk-table").first()
+    table must not be null
+    table.closest(".govuk-grid-column-two-thirds") mustBe null
+
+    val pagination = viewDocument.select(".govuk-pagination").first()
+    pagination mustBe null
+
+    val requestTransactionsHeading = viewDocument.getElementById("request-transactions-heading")
+    requestTransactionsHeading.closest(".govuk-grid-column-two-thirds") must not be null
+  }
 
   private def shouldContainCorrectRequestTransactionsHeading(viewDocument: Document)(implicit msgs: Messages) =
     viewDocument.getElementById("request-transactions-heading").text() mustBe
